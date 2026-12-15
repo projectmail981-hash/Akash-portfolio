@@ -1089,12 +1089,62 @@ body.proof-modal-open .navbar {
   line-height: 1.6;
 }
 
+.goal-progress-wrap {
+  position: relative;
+  padding: 10px 0;
+  margin: -10px 0;
+  cursor: pointer;
+  outline: none;
+}
+
+.goal-progress-tooltip {
+  position: absolute;
+  bottom: calc(100% + 2px);
+  transform: translate(-50%, 6px);
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: rgba(18, 15, 13, 0.96);
+  border: 1px solid rgba(255, 107, 26, 0.45);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55), 0 0 12px rgba(255, 107, 26, 0.2);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+  z-index: 4;
+}
+
+.goal-progress-tooltip::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 5px solid transparent;
+  border-top-color: rgba(255, 107, 26, 0.45);
+}
+
+.goal-progress-wrap:hover .goal-progress-tooltip,
+.goal-progress-wrap:focus-visible .goal-progress-tooltip {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
 .goal-progress-track {
   width: 100%;
   height: 8px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.07);
   overflow: hidden;
+  transition: height 0.2s ease, background 0.2s ease;
+}
+
+.goal-progress-wrap:hover .goal-progress-track,
+.goal-progress-wrap:focus-visible .goal-progress-track {
+  background: rgba(255, 255, 255, 0.12);
 }
 
 .goal-progress-fill {
@@ -1102,7 +1152,12 @@ body.proof-modal-open .navbar {
   border-radius: 999px;
   background: linear-gradient(90deg, var(--orange-deep), var(--orange-primary), var(--orange-bright));
   box-shadow: 0 0 14px rgba(255, 107, 26, 0.55);
-  transition: width 1s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: width 1s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+}
+
+.goal-progress-wrap:hover .goal-progress-fill,
+.goal-progress-wrap:focus-visible .goal-progress-fill {
+  box-shadow: 0 0 20px rgba(255, 140, 58, 0.85);
 }
 
 /* Contact Section */

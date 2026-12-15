@@ -32,31 +32,29 @@ export default function ContactSection() {
     payload.append('Sender Email', trimmedEmail);
     payload.append('Message', trimmedMessage);
 
-    let timeoutId;
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 15000);
     try {
-      const request = fetch(FORMSUBMIT_ENDPOINT, {
+      const response = await fetch(FORMSUBMIT_ENDPOINT, {
         method: 'POST',
         headers: { Accept: 'application/json' },
         body: payload,
-        keepalive: true,
-      }).then(async (response) => {
-        const data = await response.json().catch(() => ({}));
-        if (!response.ok || data.success === 'false' || data.success === false) {
-          throw new Error(data.message || 'Submission failed');
-        }
-        return data;
+        signal: controller.signal,
       });
 
-      const quickConfirm = new Promise((resolve) => {
-        timeoutId = setTimeout(() => resolve({ quick: true }), 2000);
-      });
-
-      await Promise.race([request, quickConfirm]);
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok || data.success === 'false' || data.success === false) {
+        throw new Error(data.message || 'Submission failed');
+      }
 
       setStatus({
         type: 'success',
         text: 'Message sent successfully! Akash will get back to you soon.',
       });
+      setName('');
+      setEmail('');
+      setMessage('');
+      formEl.reset();
     } catch {
       const subject = encodeURIComponent('Akash Trading Portfolio - Someone contacted you!!');
       const body = encodeURIComponent(
@@ -70,10 +68,6 @@ export default function ContactSection() {
     } finally {
       clearTimeout(timeoutId);
       setSending(false);
-      setName('');
-      setEmail('');
-      setMessage('');
-      formEl.reset();
     }
   };
 
