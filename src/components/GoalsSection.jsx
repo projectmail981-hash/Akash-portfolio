@@ -1,8 +1,8 @@
 const GOALS = [
   {
     horizon: '2027 Target',
-    title: 'Achieve ₹2,00,000 (2 Lakhs) in 2027',
-    desc: 'Scale funded prop firm payouts with disciplined risk management and consistent execution to reach ₹2 Lakhs in trading profits across 2027.',
+    title: 'Achieve ₹20,00,000 (20 Lakhs) in 2027',
+    desc: 'Scale funded prop firm payouts with disciplined risk management and consistent execution to reach ₹20 Lakhs in trading profits across 2027.',
   },
 ];
 
