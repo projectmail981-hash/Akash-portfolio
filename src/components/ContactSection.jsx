@@ -141,7 +141,7 @@ export default function ContactSection() {
               />
             </div>
 
-            <button type="submit" className="btn-primary-orange contact-submit-btn" disabled={sending}>
+            <button type="submit" className="btn-primary-neon contact-submit-btn" disabled={sending}>
               {sending ? 'Sending...' : 'Contact Me'}
             </button>
 

@@ -36,21 +36,6 @@ function ProfitCard({ card, onSelect }) {
       </div>
 
       <div className="profit-amount">{card.profit}</div>
-
-      <div className="profit-stats">
-        <div>
-          <div className="profit-stat-label">Account</div>
-          <div className="profit-stat-val">{card.accountSize}</div>
-        </div>
-        <div>
-          <div className="profit-stat-label">{card.detailLabel}</div>
-          <div className="profit-stat-val">{card.detailValue}</div>
-        </div>
-        <div>
-          <div className="profit-stat-label">Date</div>
-          <div className="profit-stat-val">{card.date}</div>
-        </div>
-      </div>
     </article>
   );
 }

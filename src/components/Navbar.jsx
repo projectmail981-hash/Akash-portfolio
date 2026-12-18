@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 
 const NAV_ITEMS = [
   { id: 'home', label: 'Home' },
@@ -8,93 +8,70 @@ const NAV_ITEMS = [
   { id: 'contact', label: 'Contact' },
 ];
 
-export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
-  const [activeId, setActiveId] = useState('home');
+export default function Navbar({ activeId = 'home', onNavigate }) {
   const [drawerOpen, setDrawerOpen] = useState(false);
 
-  useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 24);
-
-      const offsets = NAV_ITEMS.map(({ id }) => {
-        const el = document.getElementById(id);
-        if (!el) return { id, top: Infinity };
-        return { id, top: Math.abs(el.getBoundingClientRect().top - 120) };
-      });
-      offsets.sort((a, b) => a.top - b.top);
-      if (offsets[0]) setActiveId(offsets[0].id);
-    };
-
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+  const handleNavClick = (e, id) => {
+    e.preventDefault();
+    setDrawerOpen(false);
+    if (onNavigate) onNavigate(id);
+  };
 
   return (
     <>
-      <header className={`navbar ${scrolled ? 'scrolled' : ''}`}>
+      <header className={`navbar ${activeId !== 'home' ? 'scrolled' : ''}`}>
         <div className="container navbar-inner">
-          <a href="#home" className="brand-logo">
-            <span className="brand-icon" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-                <path d="M6 4v16M12 7v12M18 3v15" stroke="#fff" strokeWidth="2" strokeLinecap="round" />
-                <rect x="4" y="8" width="4" height="7" rx="1" fill="#fff" />
-                <rect x="10" y="10" width="4" height="6" rx="1" fill="#fff" />
-                <rect x="16" y="6" width="4" height="8" rx="1" fill="#fff" />
-              </svg>
-            </span>
-            <span>AKASH</span>
-          </a>
+          <div className="navbar-cluster">
+            <a href="#home" className="brand-logo" onClick={(e) => handleNavClick(e, 'home')} aria-label="Akash Home">
+              <span className="brand-icon" aria-hidden="true">
+                A
+              </span>
+            </a>
 
-          <nav aria-label="Primary Navigation">
-            <ul className="nav-links">
-              {NAV_ITEMS.map((item) => (
-                <li key={item.id}>
-                  <a
-                    href={`#${item.id}`}
-                    className={`nav-link ${activeId === item.id ? 'active' : ''}`}
-                  >
-                    {item.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-
-          <a href="#contact" className="nav-cta">
-            Contact Me
-          </a>
+            <nav aria-label="Primary Navigation">
+              <ul className="nav-links">
+                {NAV_ITEMS.map((item) => (
+                  <li key={item.id}>
+                    <a
+                      href={`#${item.id}`}
+                      className={`nav-link ${activeId === item.id ? 'active' : ''}`}
+                      onClick={(e) => handleNavClick(e, item.id)}
+                    >
+                      {item.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </div>
 
           <button
             type="button"
             className="mobile-menu-btn"
-            aria-label="Open navigation menu"
-            onClick={() => setDrawerOpen(true)}
+            aria-label={drawerOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={drawerOpen}
+            onClick={() => setDrawerOpen((prev) => !prev)}
           >
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <path d="M4 7h16M4 12h16M4 17h16" strokeLinecap="round" />
-            </svg>
+            {drawerOpen ? (
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M6 6l12 12M18 6L6 18" strokeLinecap="round" />
+              </svg>
+            ) : (
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M4 7h16M4 12h16M4 17h16" strokeLinecap="round" />
+              </svg>
+            )}
           </button>
         </div>
       </header>
 
       <div className={`mobile-drawer ${drawerOpen ? 'open' : ''}`} aria-hidden={!drawerOpen}>
-        <button
-          type="button"
-          className="mobile-drawer-close"
-          aria-label="Close navigation menu"
-          onClick={() => setDrawerOpen(false)}
-        >
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-            <path d="M6 6l12 12M18 6L6 18" strokeLinecap="round" />
-          </svg>
-        </button>
-
         {NAV_ITEMS.map((item) => (
           <a
             key={item.id}
             href={`#${item.id}`}
-            onClick={() => setDrawerOpen(false)}
+            className={activeId === item.id ? 'active' : ''}
+            onClick={(e) => handleNavClick(e, item.id)}
           >
             {item.label}
           </a>

@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { PROFIT_CARDS } from '../data/profitProofs';
 
 // Goal tracking settings: only payouts dated on or after 01-01-2027 count toward the 2027 goal
@@ -51,21 +52,62 @@ function calculateObtainedFromProofs(startDate) {
   );
 }
 
-const GOALS = [
-  {
-    horizon: '2027 Target',
-    title: 'Achieve ₹20,00,000 (20 Lakhs) in 2027',
-    desc: 'Scale funded prop firm payouts with disciplined risk management and consistent execution to reach ₹20 Lakhs in trading profits across 2027.',
-    targetAmount: 2000000,
-    startDate: GOAL_TRACKING_START_DATE,
-  },
+const TARGET_AMOUNT = 2000000;
+// Set to null to use live payout calculations from 2027 proofs
+const DEMO_OBTAINED_AMOUNT = 1500000;
+
+const MILESTONES = [
+  { label: '0', amount: 0 },
+  { label: '1 Lakh', amount: 100000 },
+  { label: '5 Lakhs', amount: 500000 },
+  { label: '10 Lakhs', amount: 1000000 },
+  { label: '15 Lakhs', amount: 1500000 },
+  { label: '20 Lakhs', amount: 2000000 },
 ];
 
 function formatINR(amount) {
   return `₹${amount.toLocaleString('en-IN')}`;
 }
 
-export default function GoalsSection() {
+function getTimelineProgress(amount) {
+  if (amount <= 0) return 0;
+  if (amount >= TARGET_AMOUNT) return 100;
+  const segments = MILESTONES.length - 1;
+  for (let i = 0; i < segments; i += 1) {
+    const curr = MILESTONES[i];
+    const next = MILESTONES[i + 1];
+    if (amount >= curr.amount && amount <= next.amount) {
+      const segPct = (amount - curr.amount) / (next.amount - curr.amount);
+      return ((i + segPct) / segments) * 100;
+    }
+  }
+  return 0;
+}
+
+export default function GoalsSection({ isActive = true }) {
+  const [hasEntered, setHasEntered] = useState(false);
+
+  const obtainedAmount =
+    DEMO_OBTAINED_AMOUNT !== null
+      ? DEMO_OBTAINED_AMOUNT
+      : calculateObtainedFromProofs(GOAL_TRACKING_START_DATE);
+  const progress = Math.min(100, Math.max(0, getTimelineProgress(obtainedAmount)));
+  const animatedProgress = hasEntered ? progress : 0;
+  const obtainedFormatted = formatINR(obtainedAmount);
+
+  useEffect(() => {
+    if (!isActive) {
+      setHasEntered(false);
+      return undefined;
+    }
+
+    const timer = setTimeout(() => {
+      setHasEntered(true);
+    }, 120);
+
+    return () => clearTimeout(timer);
+  }, [isActive]);
+
   return (
     <section id="goals" className="section">
       <div className="container">
@@ -75,50 +117,48 @@ export default function GoalsSection() {
             Trading Roadmap
           </span>
           <h2 className="section-title">Goals</h2>
-          <p className="section-subtitle">
-            Focused 2027 payout milestone driven by disciplined prop-firm execution and strict risk control.
-          </p>
         </div>
 
-        <div className={`goals-grid ${GOALS.length === 1 ? 'goals-grid-single' : ''}`}>
-          {GOALS.map((goal) => {
-            const obtainedAmount = calculateObtainedFromProofs(goal.startDate);
-            const progress = Math.min(
-              100,
-              Math.max(0, Math.round((obtainedAmount / goal.targetAmount) * 100))
-            );
-            const obtainedFormatted = formatINR(obtainedAmount);
+        <div className="goal-roadmap reveal">
+          <h3 className="goal-roadmap-title">To achieve ₹20,00,000 in 2027</h3>
+          <p className="section-subtitle goal-roadmap-subtitle">
+            Focused 2027 payout milestone driven by disciplined prop-firm execution and strict risk control.
+          </p>
 
-            return (
-              <article key={goal.title} className="card-3d goal-card goal-card-fit reveal">
-                <div className="goal-top">
-                  <span className="goal-horizon">{goal.horizon}</span>
-                  <span className="goal-pct">{progress}%</span>
-                </div>
-                <h3 className="goal-title">{goal.title}</h3>
-                <p className="goal-desc">{goal.desc}</p>
-                <div className="goal-progress-wrap" tabIndex={0}>
+          <div
+            className="goal-timeline"
+            role="progressbar"
+            aria-valuenow={Math.round((obtainedAmount / TARGET_AMOUNT) * 100)}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-label={`To achieve ₹20,00,000 in 2027: ${obtainedFormatted} obtained`}
+          >
+            <div
+              className="goal-timeline-obtained"
+              style={{ left: `clamp(72px, ${animatedProgress}%, calc(100% - 72px))` }}
+            >
+              {obtainedFormatted} obtained
+            </div>
+
+            <div className="goal-timeline-track">
+              <div className="goal-timeline-fill" style={{ width: `${animatedProgress}%` }} />
+            </div>
+
+            <div className="goal-timeline-nodes">
+              {MILESTONES.map((item) => {
+                const reached = obtainedAmount >= item.amount && (item.amount === 0 ? true : obtainedAmount > 0);
+                return (
                   <div
-                    className="goal-progress-tooltip"
-                    style={{ left: `clamp(72px, ${progress}%, calc(100% - 72px))` }}
-                    role="status"
+                    key={item.label}
+                    className={`goal-timeline-node ${reached ? 'reached' : ''}`}
                   >
-                    {obtainedFormatted} obtained
+                    <span className="goal-timeline-dot" aria-hidden="true" />
+                    <span className="goal-timeline-label">{item.label}</span>
                   </div>
-                  <div
-                    className="goal-progress-track"
-                    role="progressbar"
-                    aria-valuenow={progress}
-                    aria-valuemin={0}
-                    aria-valuemax={100}
-                    aria-label={`${goal.title}: ${obtainedFormatted} obtained (${progress}%)`}
-                  >
-                    <div className="goal-progress-fill" style={{ width: `${progress}%` }} />
-                  </div>
-                </div>
-              </article>
-            );
-          })}
+                );
+              })}
+            </div>
+          </div>
         </div>
       </div>
     </section>

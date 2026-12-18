@@ -24,8 +24,8 @@ export default function ParticleCanvas() {
       z: Math.random() * 1.4 + 0.4,
       vx: (Math.random() - 0.5) * 0.25,
       vy: -(Math.random() * 0.35 + 0.1),
-      isOrange: Math.random() > 0.45,
-      alpha: Math.random() * 0.6 + 0.2,
+      isNeonBlue: Math.random() > 0.4,
+      alpha: Math.random() * 0.65 + 0.2,
     }));
 
     const render = () => {
@@ -44,9 +44,9 @@ export default function ParticleCanvas() {
 
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.z, 0, Math.PI * 2);
-        ctx.fillStyle = p.isOrange
-          ? `rgba(255, 118, 38, ${p.alpha})`
-          : `rgba(255, 255, 255, ${p.alpha * 0.6})`;
+        ctx.fillStyle = p.isNeonBlue
+          ? `rgba(0, 240, 255, ${p.alpha})`
+          : `rgba(255, 255, 255, ${p.alpha * 0.65})`;
         ctx.fill();
       }
 
