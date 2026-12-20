@@ -5,7 +5,7 @@ export default function Footer() {
         <span>AKASH — Forex Trader</span>
         <div className="footer-links">
           <a href="mailto:akashakash411107@gmail.com" className="footer-link">
-            mail: akashakash411107@gmail.com
+            Mail: akashakash411107@gmail.com
           </a>
           <a
             href="https://instagram.com/alpha_trader_official"
@@ -13,7 +13,7 @@ export default function Footer() {
             rel="noopener noreferrer"
             className="footer-link"
           >
-            instagram: @alpha_trader_official
+            Instagram: @alpha__fx__
           </a>
         </div>
       </div>

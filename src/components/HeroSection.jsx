@@ -2,7 +2,7 @@ import { useState } from 'react';
 import CandlestickBackdrop from './CandlestickBackdrop';
 import akashPortrait from '../assets/akash-portrait.png';
 
-export default function HeroSection({ onNavigate }) {
+export default function HeroSection({ onNavigate, revealReady = true }) {
   const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
 
   const handleMouseMove = (e) => {
@@ -25,7 +25,7 @@ export default function HeroSection({ onNavigate }) {
   return (
     <section
       id="home"
-      className="hero-section"
+      className={`hero-section${revealReady ? ' hero-revealed' : ' hero-pre-reveal'}`}
       onMouseMove={handleMouseMove}
       onMouseLeave={resetTilt}
     >
@@ -33,6 +33,50 @@ export default function HeroSection({ onNavigate }) {
       <CandlestickBackdrop />
       <div className="light-streak streak-1" aria-hidden="true" />
       <div className="light-streak streak-2" aria-hidden="true" />
+      <svg
+        className="hero-bottom-waves"
+        viewBox="0 0 1440 220"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <defs>
+          <linearGradient id="waveCyan" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="rgba(0, 213, 242, 0)" />
+            <stop offset="22%" stopColor="rgba(0, 213, 242, 0.85)" />
+            <stop offset="50%" stopColor="rgba(8, 117, 201, 0.5)" />
+            <stop offset="82%" stopColor="rgba(0, 213, 242, 0.65)" />
+            <stop offset="100%" stopColor="rgba(0, 213, 242, 0)" />
+          </linearGradient>
+          <linearGradient id="waveGold" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="rgba(245, 185, 66, 0)" />
+            <stop offset="28%" stopColor="rgba(245, 185, 66, 0.72)" />
+            <stop offset="55%" stopColor="rgba(245, 185, 66, 0.2)" />
+            <stop offset="84%" stopColor="rgba(245, 185, 66, 0.9)" />
+            <stop offset="100%" stopColor="rgba(245, 185, 66, 0)" />
+          </linearGradient>
+          <filter id="waveGlow" x="-10%" y="-40%" width="120%" height="180%">
+            <feGaussianBlur stdDeviation="4" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+        <path
+          d="M-40,128 C210,192 430,176 720,148 C1010,120 1220,188 1480,104"
+          fill="none"
+          stroke="url(#waveCyan)"
+          strokeWidth="2.4"
+          filter="url(#waveGlow)"
+        />
+        <path
+          d="M-40,172 C240,108 500,198 760,166 C1040,132 1240,172 1480,82"
+          fill="none"
+          stroke="url(#waveGold)"
+          strokeWidth="2.2"
+          filter="url(#waveGlow)"
+        />
+      </svg>
 
       <div className="container hero-container">
         <div
@@ -43,7 +87,7 @@ export default function HeroSection({ onNavigate }) {
         >
           {/* Giant Editorial Backdrop Wordmark */}
           <div className="hero-bg-wordmark" aria-hidden="true">
-            PORTFOLIO
+            <span className="hero-bg-wordmark-inner">PORTFOLIO</span>
           </div>
 
           {/* Centered Hero Portrait */}
@@ -61,18 +105,16 @@ export default function HeroSection({ onNavigate }) {
             <div className="hero-left-intro">
               <span className="hero-hello">Hello, I&apos;m</span>
 
-              <h1 className="hero-stacked-name" aria-label="AKASH A. C">
-                <span>AKASH</span>
-                {/* <span>
-                  A.C<span className="hero-name-dot" aria-hidden="true" />
-                </span> */}
+              <h1 className="hero-stacked-name" aria-label="AKASH CHINNADURAI">
+                <span>AKASH CHINNADURAI</span>
               </h1>
 
               <div className="hero-domain-role">FOREX TRADER</div>
 
               <div className="hero-lines">
                 <p>
-                  Funded proprietary trader executing disciplined strategies and strict risk management across $10K–$50K+ accounts with verified payouts on IQ Capital, Blue Guardian, and forAxis.
+                  Funded proprietary trader executing disciplined strategies and strict risk management across{' '}
+                  <span className="hero-highlight-gold">$10K–$50K+</span> accounts with verified payouts on IQ Capital, Blue Guardian, and forAxis.
                 </p>
               </div>
 

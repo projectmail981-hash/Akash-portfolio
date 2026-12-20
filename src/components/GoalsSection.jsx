@@ -96,22 +96,19 @@ export default function GoalsSection({ isActive = true }) {
   const obtainedFormatted = formatINR(obtainedAmount);
 
   useEffect(() => {
-    if (!isActive) {
-      setHasEntered(false);
-      return undefined;
-    }
+    if (!isActive || hasEntered) return undefined;
 
     const timer = setTimeout(() => {
       setHasEntered(true);
     }, 120);
 
     return () => clearTimeout(timer);
-  }, [isActive]);
+  }, [isActive, hasEntered]);
 
   return (
     <section id="goals" className="section">
       <div className="container">
-        <div className="section-header reveal">
+        <div className="section-header goals-section-header reveal">
           <span className="section-kicker">
             <span className="section-kicker-dot" />
             Trading Roadmap

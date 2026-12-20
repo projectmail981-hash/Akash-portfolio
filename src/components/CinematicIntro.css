@@ -1,0 +1,198 @@
+/* ============================================================
+   Minimal Opening Intro Layer (Pure Black + Name & Subtitle, 4s)
+   ============================================================ */
+
+.ci-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  pointer-events: auto;
+  user-select: none;
+  background-color: transparent;
+}
+
+.ci-overlay.is-releasing {
+  pointer-events: none;
+}
+
+/* Pure black intro background (#000000) */
+.ci-backdrop {
+  position: absolute;
+  inset: 0;
+  background-color: #000000;
+  will-change: opacity;
+}
+
+/* Centered name + subtitle lockup */
+.ci-title-stage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 24px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.ci-name {
+  margin: 0;
+  font-family: 'Anton', 'Space Grotesk', sans-serif;
+  font-weight: 400;
+  font-size: clamp(2.5rem, 8.2vw, 7rem);
+  line-height: 1.04;
+  letter-spacing: clamp(0.04em, 0.7vw, 0.1em);
+  text-transform: uppercase;
+  color: #f5b942;
+  white-space: nowrap;
+  opacity: 0;
+  text-shadow:
+    0 0 18px rgba(245, 185, 66, 0.52),
+    0 0 42px rgba(245, 185, 66, 0.28),
+    0 0 80px rgba(245, 185, 66, 0.14);
+  will-change: transform, opacity;
+  animation: ciGoldPulse 2.4s ease-in-out infinite alternate;
+}
+
+@keyframes ciGoldPulse {
+  0% {
+    text-shadow:
+      0 0 16px rgba(245, 185, 66, 0.46),
+      0 0 36px rgba(245, 185, 66, 0.22);
+  }
+  100% {
+    text-shadow:
+      0 0 24px rgba(255, 209, 102, 0.72),
+      0 0 50px rgba(245, 185, 66, 0.36);
+  }
+}
+
+.ci-subtitle {
+  margin-top: clamp(10px, 1.8vw, 18px);
+  font-family: 'Orbitron', 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: clamp(0.88rem, 2.15vw, 1.55rem);
+  line-height: 1.2;
+  letter-spacing: clamp(0.32em, 0.8vw, 0.52em);
+  padding-left: clamp(0.32em, 0.8vw, 0.52em);
+  text-transform: uppercase;
+  color: #00d5f2;
+  text-shadow:
+    0 0 14px rgba(0, 213, 242, 0.72),
+    0 0 34px rgba(8, 117, 201, 0.46),
+    0 0 60px rgba(0, 213, 242, 0.2);
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: ciCyanShimmer 2.4s ease-in-out infinite alternate;
+}
+
+@keyframes ciCyanShimmer {
+  0% {
+    text-shadow:
+      0 0 12px rgba(0, 213, 242, 0.58),
+      0 0 28px rgba(8, 117, 201, 0.34);
+  }
+  100% {
+    text-shadow:
+      0 0 20px rgba(92, 246, 255, 0.9),
+      0 0 46px rgba(0, 213, 242, 0.56);
+  }
+}
+
+/* Subtle Skip Intro button */
+.ci-skip-btn {
+  position: fixed;
+  right: max(20px, env(safe-area-inset-right));
+  bottom: max(20px, env(safe-area-inset-bottom));
+  z-index: 10001;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 15px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(4, 9, 20, 0.56);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: rgba(219, 234, 254, 0.68);
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  opacity: 0;
+  animation: ciSkipFadeIn 0.5s ease 0.3s forwards;
+  transition:
+    color 0.22s ease,
+    border-color 0.22s ease,
+    background-color 0.22s ease,
+    transform 0.22s ease;
+}
+
+@keyframes ciSkipFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ci-skip-btn:hover,
+.ci-skip-btn:focus-visible {
+  color: #f5b942;
+  border-color: rgba(0, 213, 242, 0.5);
+  background: rgba(12, 16, 26, 0.85);
+  transform: translateY(-1px);
+  outline: none;
+}
+
+.ci-skip-btn:active {
+  transform: translateY(0);
+}
+
+/* Mobile responsiveness */
+@media (max-width: 640px) {
+  .ci-name {
+    font-size: clamp(2.15rem, 11.2vw, 3.6rem);
+    letter-spacing: 0.04em;
+    white-space: normal;
+    line-height: 1.06;
+  }
+
+  .ci-subtitle {
+    font-size: clamp(0.82rem, 3.6vw, 1.05rem);
+    letter-spacing: 0.32em;
+    padding-left: 0.32em;
+    margin-top: 10px;
+  }
+
+  .ci-skip-btn {
+    right: max(14px, env(safe-area-inset-right));
+    bottom: max(14px, env(safe-area-inset-bottom));
+    padding: 7px 13px;
+    font-size: 0.66rem;
+    letter-spacing: 0.14em;
+  }
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .ci-name,
+  .ci-subtitle,
+  .ci-skip-btn {
+    animation: none;
+  }
+  .ci-skip-btn {
+    opacity: 1;
+  }
+}

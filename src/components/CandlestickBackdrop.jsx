@@ -27,7 +27,8 @@ export default function CandlestickBackdrop() {
         const close = Math.max(0.18, Math.min(0.84, open + delta));
         const high = Math.min(0.92, Math.max(open, close) + 0.03 + Math.random() * 0.06);
         const low = Math.max(0.1, Math.min(open, close) - 0.03 - Math.random() * 0.06);
-        list.push({ open, close, high, low, bull: close >= open });
+        const bull = close >= open;
+        list.push({ open, close, high, low, bull });
         price = close;
       }
       return list;
@@ -75,7 +76,13 @@ export default function CandlestickBackdrop() {
         const high = Math.min(0.92, Math.max(open, close) + 0.03 + Math.random() * 0.06);
         const low = Math.max(0.1, Math.min(open, close) - 0.03 - Math.random() * 0.06);
         candles.shift();
-        candles.push({ open, close, high, low, bull: close >= open });
+        candles.push({
+          open,
+          close,
+          high,
+          low,
+          bull: close >= open,
+        });
       }
 
       const visibleCount = Math.ceil(width / step) + 2;
@@ -90,8 +97,16 @@ export default function CandlestickBackdrop() {
         const bodyTop = Math.min(yOpen, yClose);
         const bodyHeight = Math.max(3, Math.abs(yClose - yOpen));
 
-        const strokeColor = c.bull ? 'rgba(0, 240, 255, 0.42)' : 'rgba(0, 119, 255, 0.35)';
-        const fillColor = c.bull ? 'rgba(0, 240, 255, 0.24)' : 'rgba(0, 119, 255, 0.2)';
+        const strokeColor = c.bull
+          ? 'rgba(245, 185, 66, 0.88)'
+          : 'rgba(0, 140, 255, 0.72)';
+        const fillColor = c.bull
+          ? 'rgba(245, 185, 66, 0.42)'
+          : 'rgba(0, 140, 255, 0.32)';
+        ctx.shadowColor = c.bull
+          ? 'rgba(245, 185, 66, 0.35)'
+          : 'rgba(0, 140, 255, 0.25)';
+        ctx.shadowBlur = 6;
 
         ctx.strokeStyle = strokeColor;
         ctx.lineWidth = 1.5;
