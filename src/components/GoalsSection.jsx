@@ -54,7 +54,7 @@ function calculateObtainedFromProofs(startDate) {
 
 const TARGET_AMOUNT = 2000000;
 // Set to null to use live payout calculations from 2027 proofs
-const DEMO_OBTAINED_AMOUNT = 1500000;
+const DEMO_OBTAINED_AMOUNT = 0;
 
 const MILESTONES = [
   { label: '0', amount: 0 },
