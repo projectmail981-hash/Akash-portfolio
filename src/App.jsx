@@ -31,6 +31,9 @@ export default function App() {
   }, []);
 
   const navigateTo = useCallback((pageId) => {
+    // Synchronously stop auto-scroll before initiating smooth navigation
+    window.__stopPortfolioAutoScroll = true;
+    window.dispatchEvent(new Event('portfolio:stop-autoscroll'));
     setActiveId(pageId);
     const el = document.getElementById(pageId);
     if (el) {
@@ -38,29 +41,38 @@ export default function App() {
     }
   }, []);
 
+  // Reliable scroll-spy so the active navbar item always tracks both auto-scroll and manual scroll
   useEffect(() => {
-    const sections = SECTION_IDS
-      .map((id) => document.getElementById(id))
-      .filter(Boolean);
+    const updateActiveSection = () => {
+      const marker = window.scrollY + window.innerHeight * 0.35;
+      const atBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 24;
 
-    if (sections.length === 0) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            setActiveId(entry.target.id);
-          }
-        }
-      },
-      {
-        rootMargin: '-35% 0px -45% 0px',
-        threshold: 0.05,
+      if (atBottom) {
+        setActiveId('contact');
+        return;
       }
-    );
 
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
+      let current = 'home';
+      for (const id of SECTION_IDS) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        const top = el.getBoundingClientRect().top + window.scrollY;
+        if (top <= marker) {
+          current = id;
+        }
+      }
+      setActiveId(current);
+    };
+
+    updateActiveSection();
+    window.addEventListener('scroll', updateActiveSection, { passive: true });
+    window.addEventListener('resize', updateActiveSection, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', updateActiveSection);
+      window.removeEventListener('resize', updateActiveSection);
+    };
   }, []);
 
   // Smooth scroll-reveal observer for Certifications, Goals, Contact & Profits sections

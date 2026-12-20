@@ -7,6 +7,26 @@ export default function FloatingScrollControls({ portfolioVisible, onScrollToTop
   const rafRef = useRef(0);
   const lastTimeRef = useRef(0);
 
+  // Stop auto-scrolling immediately whenever navbar or CTA navigation dispatches stop event
+  useEffect(() => {
+    window.__stopPortfolioAutoScroll = false;
+
+    const handleExternalStop = () => {
+      userStoppedRef.current = true;
+      window.__stopPortfolioAutoScroll = true;
+      if (rafRef.current) {
+        cancelAnimationFrame(rafRef.current);
+        rafRef.current = 0;
+      }
+      setAutoScrolling(false);
+    };
+
+    window.addEventListener('portfolio:stop-autoscroll', handleExternalStop);
+    return () => {
+      window.removeEventListener('portfolio:stop-autoscroll', handleExternalStop);
+    };
+  }, []);
+
   // Show small transparent rounded up-arrow once scrolled past the hero top
   useEffect(() => {
     const handleScroll = () => {
@@ -32,23 +52,26 @@ export default function FloatingScrollControls({ portfolioVisible, onScrollToTop
         return;
       }
       userStoppedRef.current = true;
+      window.__stopPortfolioAutoScroll = true;
       clearTimeout(timer);
     };
 
     const timer = setTimeout(() => {
-      if (!userStoppedRef.current) {
+      if (!userStoppedRef.current && !window.__stopPortfolioAutoScroll) {
         setAutoScrolling(true);
       }
     }, 3500);
 
     window.addEventListener('wheel', cancelAutoStart, { passive: true });
     window.addEventListener('touchstart', cancelAutoStart, { passive: true });
+    window.addEventListener('pointerdown', cancelAutoStart, { passive: true });
     window.addEventListener('keydown', cancelAutoStart);
 
     return () => {
       clearTimeout(timer);
       window.removeEventListener('wheel', cancelAutoStart);
       window.removeEventListener('touchstart', cancelAutoStart);
+      window.removeEventListener('pointerdown', cancelAutoStart);
       window.removeEventListener('keydown', cancelAutoStart);
     };
   }, [portfolioVisible]);
@@ -67,6 +90,10 @@ export default function FloatingScrollControls({ portfolioVisible, onScrollToTop
     const speedPxPerSec = 85;
 
     const step = (now) => {
+      if (userStoppedRef.current || window.__stopPortfolioAutoScroll) {
+        rafRef.current = 0;
+        return;
+      }
       if (!lastTimeRef.current) {
         lastTimeRef.current = now;
       }
@@ -110,22 +137,34 @@ export default function FloatingScrollControls({ portfolioVisible, onScrollToTop
         return;
       }
       userStoppedRef.current = true;
+      window.__stopPortfolioAutoScroll = true;
+      if (rafRef.current) {
+        cancelAnimationFrame(rafRef.current);
+        rafRef.current = 0;
+      }
       setAutoScrolling(false);
     };
 
     window.addEventListener('wheel', pauseOnUserInput, { passive: true });
     window.addEventListener('touchstart', pauseOnUserInput, { passive: true });
+    window.addEventListener('pointerdown', pauseOnUserInput, { passive: true });
     window.addEventListener('keydown', pauseOnUserInput);
 
     return () => {
       window.removeEventListener('wheel', pauseOnUserInput);
       window.removeEventListener('touchstart', pauseOnUserInput);
+      window.removeEventListener('pointerdown', pauseOnUserInput);
       window.removeEventListener('keydown', pauseOnUserInput);
     };
   }, [autoScrolling]);
 
   const handleGoTop = useCallback(() => {
     userStoppedRef.current = true;
+    window.__stopPortfolioAutoScroll = true;
+    if (rafRef.current) {
+      cancelAnimationFrame(rafRef.current);
+      rafRef.current = 0;
+    }
     setAutoScrolling(false);
     if (onScrollToTop) {
       onScrollToTop();
