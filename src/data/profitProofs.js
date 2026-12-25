@@ -1,3 +1,4 @@
+import foraxis1200Dec21 from '../assets/proofs/foraxis-1200-dec21.jpg';
 import foraxis1200 from '../assets/proofs/foraxis-1200-dec01.jpg';
 import blueGuardian960 from '../assets/proofs/blue-guardian-960-oct13.jpg';
 import blueGuardian225 from '../assets/proofs/blue-guardian-225-jul02.jpg';
@@ -9,6 +10,18 @@ import iqCapital135 from '../assets/proofs/iq-capital-135-aug23.jpg';
 import goatFundedTrader194 from '../assets/proofs/goat-funded-trader-194-dec15.jpg';
 
 export const PROFIT_CARDS = [
+  {
+    id: 'foraxis-1200-dec21',
+    firm: 'forAxis',
+    type: 'Certificate of Payout',
+    badge: 'Verified Payout',
+    profit: '+$1,200.00',
+    image: foraxis1200Dec21,
+    accountSize: '$25,000',
+    detailLabel: 'Split',
+    detailValue: '80 / 20',
+    date: '21/12/2026',
+  },
   {
     id: 'foraxis-1200',
     firm: 'forAxis',
